@@ -1,0 +1,162 @@
+/* ===== Reset & Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f0f4f8;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* ===== Header ===== */
+.header {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    padding: 15px 30px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.header-icon i {
+    font-size: 1.4rem;
+}
+
+/* ===== Navigation Bar ===== */
+.main-bar {
+    background: #fff;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+    text-align: right;
+}
+
+.Go-Back a {
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: #007bff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.Go-Back a:hover {
+    text-decoration: underline;
+    color: #0056b3;
+}
+
+/* ===== Questions Section ===== */
+.main-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.questions-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.questions-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: #007bff;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ===== Question List ===== */
+.question-list {
+    list-style: decimal inside;
+    margin-bottom: 20px;
+}
+
+.question-list li {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.answer-box {
+    width: 100%;
+    padding: 10px 14px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.answer-box:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+}
+
+/* ===== Submit Button ===== */
+.submit-btn {
+    width: 100%;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .questions-card {
+        padding: 25px 20px;
+    }
+
+    .questions-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .question-list li {
+        font-size: 0.9rem;
+    }
+}

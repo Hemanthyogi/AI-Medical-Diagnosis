@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='all_css_files/symptoms.css') }}">
+  <title>X-Ray Result</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">
+      <i class="fa-solid fa-x-ray"></i>
+      <span>X-Ray Diagnosis Result</span>
+    </div>
+  </div>
+
+  <div class="main-bar">
+    <div class="Go-Back">
+      <a href="{{ url_for('xray') }}">Go Back</a>
+    </div>
+  </div>
+
+  <div class="main-page">
+    <!-- Prediction Card -->
+    <div class="symptom-card prediction-card">
+      <h2>Prediction:</h2>
+      <p class="prediction-text">
+        <strong>{{ prediction }}</strong>
+        {% if prediction %}
+        <button id="speakBtn" class="tts-btn" title="Hear Result">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+        {% endif %}
+      </p>
+    </div>
+
+    <!-- Suggestions Card -->
+    <div class="symptom-card suggestion-card">
+      <h2>Suggestions:</h2>
+      <ul class="suggestion-list" id="suggestionList">
+        {% for tip in suggestions %}
+          <li class="suggestion-item">{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Text-to-Speech Script -->
+  <script>
+    const speakBtn = document.getElementById("speakBtn");
+    {% if prediction %}
+    speakBtn?.addEventListener("click", () => {
+      if ('speechSynthesis' in window) {
+        let speechText = "The X-ray diagnosis is {{ prediction }}. ";
+        const suggestions = document.querySelectorAll("#suggestionList li");
+        if (suggestions.length > 0) {
+          speechText += "Suggestions for you are: ";
+          suggestions.forEach((s, index) => {
+            speechText += `Tip ${index + 1}: ${s.textContent}. `;
+          });
+        }
+
+        const utterance = new SpeechSynthesisUtterance(speechText);
+        utterance.lang = "en-US";
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Text-to-speech not supported in this browser.");
+      }
+    });
+    {% endif %}
+  </script>
+</body>
+</html>

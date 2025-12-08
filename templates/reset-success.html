@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Reset Sent - SYMPTRACK</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='all_css_files/resetstyles.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1><i class="fa-solid fa-envelope-circle-check"></i> Reset Link Sent</h1>
+      <p>We’ve sent a password reset link to your registered email address.</p>
+      <p>
+        Please check your inbox (and spam folder) to continue resetting your
+        password.
+      </p>
+
+      <!-- FIXED: Back to login via Flask -->
+      <button onclick="window.location.href='{{ url_for('signin') }}'">
+        Back to Login
+      </button>
+    </div>
+  </body>
+</html>

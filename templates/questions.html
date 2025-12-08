@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='all_css_files/questionstyles.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <title>Symptom Questions</title>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <div class="header-icon">
+        <i class="fa-solid fa-stethoscope"></i>
+        <span>SYMPTRACK</span>
+      </div>
+    </div>
+
+    <!-- Navigation / Go Back -->
+    <div class="main-bar">
+      <div class="Go-Back">
+        <!-- FIXED: Go back through Flask route -->
+        <a href="{{ url_for('symptoms') }}">Go Back</a>
+      </div>
+    </div>
+
+    <!-- Questions Section -->
+    <div class="main-page">
+      <div class="questions-card">
+        <h2>Answer the following questions</h2>
+        <p class="subtitle">
+          Answer a few questions to refine your symptom analysis.
+        </p>
+
+        <!-- FIXED: Form submits to result route -->
+        <form action="{{ url_for('result') }}" method="POST">
+          <ol class="question-list">
+            <li>
+              How long have you been experiencing these symptoms?<br />
+              <input
+                type="text"
+                name="duration"
+                class="answer-box"
+                placeholder="e.g., 2 weeks"
+                required
+              />
+            </li>
+
+            <li>
+              Have you noticed any other related symptoms?<br />
+              <input
+                type="text"
+                name="related_symptoms"
+                class="answer-box"
+                placeholder="e.g., headache, fatigue"
+              />
+            </li>
+
+            <li>
+              Do you have any pre-existing medical conditions, such as diabetes
+              or hypertension?<br />
+              <input
+                type="text"
+                name="conditions"
+                class="answer-box"
+                placeholder="e.g., diabetes, none"
+              />
+            </li>
+          </ol>
+
+          <button type="submit" class="submit-btn">Submit</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

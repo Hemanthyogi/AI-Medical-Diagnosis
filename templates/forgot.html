@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forgot Password - SYMPTRACK</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='all_css_files/forgotstyles.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        <i class="fa-solid fa-unlock-keyhole forgot-icon"></i> Reset Your
+        Password
+      </h1>
+
+      <!-- FIXED: Post to Flask 'forgot' route, not static HTML -->
+      <form action="{{ url_for('forgot') }}" method="POST">
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your registered email"
+          required
+        />
+        <button type="submit" class="forgot-btn">Send Reset Link</button>
+      </form>
+
+      <!-- FIXED: Back to login using Flask route -->
+      <p><a href="{{ url_for('signin') }}">Back to Login</a></p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+/* ===== General Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+    background: linear-gradient(to right, #e3f2fd, #f5f9ff);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===== Header ===== */
+.header {
+    background: #1976d2;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.logo-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-title i {
+    font-size: 2rem;
+    color:#ffffff;
+}
+
+.logo-title h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ===== Navigation Bar ===== */
+.main-bar {
+    background: #eff6fc;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 25px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+}
+
+.main-bar a {
+    text-decoration: none;
+    color: #1976d2;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.main-bar a:hover {
+    color: #0d47a1;
+    transform: translateY(-2px);
+}
+
+.login {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login i {
+    font-size: 1.2rem;
+    color: #1976d2;
+}
+
+/* ===== Main Section ===== */
+.main-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 15px;
+}
+
+/* ===== Age Form Card ===== */
+.age-form {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.age-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    color: #1976d2;
+}
+
+/* ===== Form Inputs ===== */
+.age-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+.age-form input[type="number"],
+.age-form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.age-form input[type="number"]:focus,
+.age-form select:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 6px rgba(25, 118, 210, 0.4);
+}
+
+/* ===== Submit Button ===== */
+.age-form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: #1976d2;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.age-form input[type="submit"]:hover {
+    background: #0d47a1;
+    transform: scale(1.02);
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | SYMPTRACK</title>
+    <!-- Font Awesome for logo -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='all_css_files/signupstyles.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-title">
+        <i class="fa-solid fa-stethoscope"></i>
+        <h1>SYMPTRACK</h1>
+      </div>
+    </div>
+
+    <!-- Main container -->
+    <div class="signup-container">
+      <!-- Left side image -->
+      <div class="signup-image"></div>
+
+      <!-- Right side form -->
+      <div class="signup-form-container">
+        <div class="signup-form">
+          <h2>Create Account</h2>
+          <p class="subtitle">Join us and start your journey</p>
+
+          <!-- FIXED: Form now points to Flask route -->
+          <form action="{{ url_for('signin') }}" method="POST">
+            <div class="input-group">
+              <label for="fullname">Full Name</label>
+              <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div class="input-group" style="position: relative">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                required
+              />
+              <i
+                class="fa-solid fa-eye"
+                id="eyeIcon1"
+                style="
+                  position: absolute;
+                  right: 12px;
+                  top: 38px;
+                  cursor: pointer;
+                  color: #666;
+                "
+              ></i>
+            </div>
+
+            <div class="input-group" style="position: relative">
+              <label for="confirm-password">Confirm Password</label>
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirm_password"
+                placeholder="Re-enter password"
+                required
+              />
+              <i
+                class="fa-solid fa-eye"
+                id="eyeIcon2"
+                style="
+                  position: absolute;
+                  right: 12px;
+                  top: 38px;
+                  cursor: pointer;
+                  color: #666;
+                "
+              ></i>
+            </div>
+
+            <button type="submit" class="btn-signup">Sign In</button>
+          </form>
+
+          <p class="login-text">
+            Already have an account?
+            <a href="{{ url_for('index') }}">Log In</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIXED: JavaScript -->
+    <script>
+      function togglePassword(fieldId, iconId) {
+        const field = document.getElementById(fieldId);
+        const icon = document.getElementById(iconId);
+        if (field.type === "password") {
+          field.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          field.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      }
+
+      document.getElementById("eyeIcon1").addEventListener("click", () => {
+        togglePassword("password", "eyeIcon1");
+      });
+
+      document.getElementById("eyeIcon2").addEventListener("click", () => {
+        togglePassword("confirm-password", "eyeIcon2");
+      });
+    </script>
+  </body>
+</html>

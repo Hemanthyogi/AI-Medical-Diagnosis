@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | SYMPTRACK</title>
+    <!-- Font Awesome for logo -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='all_css_files/loginstyles.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-title">
+        <i class="fa-solid fa-stethoscope"></i>
+        <h1>SYMPTRACK</h1>
+      </div>
+    </div>
+
+    <!-- Main container -->
+    <div class="login-container">
+      <!-- Left side image -->
+      <div class="login-image"></div>
+
+      <!-- Right side form -->
+      <div class="login-form-container">
+        <div class="login-form">
+          <h2>Login</h2>
+          <p class="subtitle">Log in to your account</p>
+
+          <form action="{{ url_for('index') }}" method="POST">
+            <div class="input-group">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div class="input-group" style="position: relative">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+              />
+
+              <i
+                class="fa-solid fa-eye"
+                id="eyeIcon"
+                style="
+                  position: absolute;
+                  right: 12px;
+                  top: 38px;
+                  cursor: pointer;
+                  color: #666;
+                "
+              ></i>
+            </div>
+
+            <a href="{{url_for('forgot')}}" class="forgot-link"
+              >Forgot Password?</a
+            >
+
+            <button type="submit" class="btn-login">Log In</button>
+          </form>
+
+          <p class="signup-text">
+            Don’t have an account?
+            <a href="{{url_for('signin')}}">Sign Up</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const eyeIcon = document.getElementById("eyeIcon");
+      const passwordField = document.getElementById("password");
+
+      eyeIcon.addEventListener("click", () => {
+        if (passwordField.type === "password") {
+          passwordField.type = "text";
+          eyeIcon.classList.remove("fa-eye");
+          eyeIcon.classList.add("fa-eye-slash");
+        } else {
+          passwordField.type = "password";
+          eyeIcon.classList.remove("fa-eye-slash");
+          eyeIcon.classList.add("fa-eye");
+        }
+      });
+    </script>
+  </body>
+</html>

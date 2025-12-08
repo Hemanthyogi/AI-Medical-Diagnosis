@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediction Result | SYMPTRACK</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='all_css_files/result.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">
+      <i class="fa-solid fa-stethoscope"></i>
+      <span>SYMPTRACK</span>
+    </div>
+  </div>
+
+  <!-- Go Back Section -->
+  <div class="main-bar">
+    <div class="Go-Back">
+      <a href="{{ url_for('questions') }}">Go Back</a>
+    </div>
+  </div>
+
+  <!-- Main Page -->
+  <div class="main-page">
+    <!-- Chatbot Section (Left) -->
+    {% if prediction and prediction.strip() and prediction not in ["No diagnosis available", "Unable to make prediction", "Unable to determine diagnosis"] %}
+    <div class="chatbot-section">
+      <h4>
+        <i class="fa-solid fa-robot"></i> Ask for More Information
+      </h4>
+      
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="bot-message">
+            <strong>Medical Assistant:</strong> Hi! I can provide additional educational information about <strong>{{ prediction }}</strong>. What would you like to know more about?
+            <br><small style="color: #666; font-style: italic;">Note: This is educational information only, not medical advice.</small>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Ask about symptoms, causes, prevention, etc..." />
+        <button onclick="sendMessage()" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+      
+      <div>
+        <button onclick="askForMoreInfo()" class="quick-btn">Tell me more about {{ prediction }}</button>
+        <button onclick="askAboutSymptoms()" class="quick-btn">What are the symptoms?</button>
+        <button onclick="askAboutPrevention()" class="quick-btn">How to prevent it?</button>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Prediction Box (Right) -->
+    <div class="prediction-box">
+      <h2>Diseases Prediction Result</h2>
+      {% if prediction and prediction.strip() %}
+      <h3>
+        Predicted Condition: {{ prediction }}
+        <button id="speakBtn" class="tts-btn" title="Hear Result">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+      </h3>
+
+      {% if suggestions %}
+      <div class="reasoning">
+        <h4>Suggestions:</h4>
+        <ul>
+          {% for suggestion in suggestions %}
+          <li>{{ suggestion }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% else %}
+      <div class="reasoning">
+        <h4>Suggestions:</h4>
+        <ul>
+          <li>No specific suggestions available.</li>
+        </ul>
+      </div>
+      {% endif %}
+      {% else %}
+      <h3>Your predicted Diseases will appear here after analysis.</h3>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Text-to-Speech and Chatbot Scripts -->
+  <script>
+    const speakBtn = document.getElementById("speakBtn");
+    {% if prediction and prediction.strip() %}
+    let ttsText = "The predicted condition is {{ prediction }}.";
+    {% if suggestions %}
+    ttsText += " Suggestions: ";
+    {% for suggestion in suggestions %}
+    ttsText += "{{ suggestion|replace('"', '\\"') }}. ";
+    {% endfor %}
+    {% endif %}
+    
+    speakBtn?.addEventListener("click", () => {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(ttsText);
+        utterance.lang = "en-US";
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Text-to-speech not supported in this browser.");
+      }
+    });
+    {% endif %}
+
+    function addMessage(message, isUser = false) {
+      const chatMessages = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.style.marginBottom = '10px';
+      messageDiv.style.padding = '8px';
+      messageDiv.style.borderRadius = '8px';
+      
+      if (isUser) {
+        messageDiv.style.background = '#e8f5e8';
+        messageDiv.innerHTML = `<strong>You:</strong> ${message}`;
+      } else {
+        messageDiv.style.background = '#e3f2fd';
+        messageDiv.innerHTML = `<strong>Medical Assistant:</strong> ${message}`;
+      }
+      
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendMessage() {
+      const chatInput = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const message = chatInput.value.trim();
+      if (!message) return;
+      addMessage(message, true);
+      chatInput.value = '';
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      fetch('/chatbot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: message,
+          condition: "{{ prediction }}",
+          symptoms: {{ session.get('symptoms', [])|tojson }}
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.response) addMessage(data.response);
+        else addMessage("Sorry, I couldn't process your request right now.");
+      })
+      .catch(() => addMessage("Sorry, there was an error processing your request."))
+      .finally(() => {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+      });
+    }
+
+    function askForMoreInfo() {
+      document.getElementById('chatInput').value = "Tell me more about {{ prediction }}";
+      sendMessage();
+    }
+    function askAboutSymptoms() {
+      document.getElementById('chatInput').value = "What are the common symptoms of {{ prediction }}?";
+      sendMessage();
+    }
+    function askAboutPrevention() {
+      document.getElementById('chatInput').value = "How can I prevent {{ prediction }}?";
+      sendMessage();
+    }
+
+    document.getElementById('chatInput')?.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>

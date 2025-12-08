@@ -1,0 +1,46 @@
+{
+  "builder_name": "csv",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "disease_symptoms_prec_full",
+  "dataset_size": 927669,
+  "description": "",
+  "download_checksums": {
+    "hf://datasets/shanover/disease_symptoms_prec_full@daaf54e129161b6b0714ffe9d0395988f60c2984/disease_sympts_prec_full.csv": {
+      "num_bytes": 901763,
+      "checksum": null
+    }
+  },
+  "download_size": 901763,
+  "features": {
+    "disease": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "symptoms": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "precautions": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 1829432,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 927669,
+      "num_examples": 4920,
+      "dataset_name": "disease_symptoms_prec_full"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}

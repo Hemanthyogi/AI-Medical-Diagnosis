@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - SYMPTRACK</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='all_css_files/aboutstyles.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <div class="header-icon">
+        <i class="fa-solid fa-stethoscope"></i>
+        <span>SYMPTRACK</span>
+      </div>
+    </div>
+
+    <!-- Go Back Section -->
+    <div class="main-bar">
+      <div class="Go-Back">
+        <a href="{{ url_for('age') }}">Go Back</a>
+      </div>
+    </div>
+
+    <!-- About Content -->
+    <div class="main-page">
+      <div class="about-container">
+        <h2>About SYMPTRACK</h2>
+        <p>
+          SYMPTRACK is an innovative platform designed to help users gain
+          preliminary insights into their health by analyzing symptoms with
+          Artificial Intelligence. Our mission is to make healthcare support
+          more accessible, faster, and smarter — while encouraging people to
+          seek professional medical advice when necessary.
+        </p>
+
+        <!-- How It Works -->
+        <div class="section">
+          <h3>How It Works</h3>
+          <div class="steps">
+            <div class="step">
+              <i class="fa-solid fa-keyboard"></i>
+              <p>
+                <strong>Step 1:</strong> Enter your symptoms and relevant
+                medical history.
+              </p>
+            </div>
+            <div class="step">
+              <i class="fa-solid fa-brain"></i>
+              <p>
+                <strong>Step 2:</strong> Our AI model analyzes the input using
+                medical datasets.
+              </p>
+            </div>
+            <div class="step">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <p>
+                <strong>Step 3:</strong> Receive a possible prediction and
+                guidance instantly.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="section">
+          <h3>Key Features</h3>
+          <ul>
+            <li>✅ Easy-to-use interface</li>
+            <li>✅ AI-driven symptom analysis</li>
+            <li>
+              ✅ Considers existing conditions like diabetes & hypertension
+            </li>
+            <li>✅ Fast, preliminary insights</li>
+          </ul>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+          <p>
+            <strong>Disclaimer:</strong> This platform provides preliminary
+            guidance only. It is not a substitute for professional medical
+            diagnosis or treatment. Always consult a qualified healthcare
+            provider for medical concerns.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
